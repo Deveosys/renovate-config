@@ -27,6 +27,25 @@
     {
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "vite-plus refuses to run unless the vite alias (npm:@voidzero-dev/vite-plus-core) and the vitest override match the versions it pins: move them in one PR, never automerged",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
+      "groupName": "vite-plus",
+      "groupSlug": "vite-plus",
+      "separateMajorMinor": false,
+      "automerge": false
+    },
+    {
+      "description": "vitest pinned in overrides belongs to the vite-plus toolchain; a direct vitest dependency is left to the other rules",
+      "matchDatasources": ["npm"],
+      "matchPackageNames": ["vitest"],
+      "matchDepTypes": ["overrides"],
+      "groupName": "vite-plus",
+      "groupSlug": "vite-plus",
+      "separateMajorMinor": false,
+      "automerge": false
     }
   ]
 }

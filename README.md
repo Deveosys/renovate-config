@@ -46,6 +46,7 @@ To pin a version of the preset, add a Git tag: `github>Deveosys/renovate-config:
 | Minor / patch of `devDependencies` | Automerged directly on the branch, without a PR, if checks pass. Renovate opens a PR only if tests fail or stay pending too long. |
 | Minor / patch (other dependencies) | Automerged through a PR once checks are green. |
 | Major | Nothing is created automatically: approve the update by ticking its checkbox in the Dependency Dashboard. |
+| `vite-plus`, its `vite` alias (`npm:@voidzero-dev/vite-plus-core@…`) and `vitest` in `overrides` | Grouped into a single "vite-plus" PR, minor and major together, never automerged. `vp` refuses to run if these versions do not match the ones `vite-plus` pins. A direct `vitest` dependency (outside `overrides`) is not part of this group. |
 
 > Automerge requires the target repository's CI to pass. Without tests, Renovate merges nothing, unless the repository adds `"ignoreTests": true`.
 
