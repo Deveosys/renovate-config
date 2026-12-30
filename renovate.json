@@ -19,6 +19,7 @@
     "labels": ["security"]
   },
   "osvVulnerabilityAlerts": true,
+  "postUpdateOptions": ["composerWithAll"],
   "packageRules": [
     {
       "matchUpdateTypes": ["minor", "patch"],
@@ -27,6 +28,11 @@
     {
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Digest updates never get a releaseTimestamp, so renovate/stability-days stays pending forever (renovatebot/renovate#45236). GitHub Actions digests are still aged against their version's date at lookup. Lift once that issue is fixed",
+      "matchUpdateTypes": ["digest", "pinDigest"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
       "description": "vite-plus refuses to run unless the vite alias (npm:@voidzero-dev/vite-plus-core) and the vitest override match the versions it pins: move them in one PR, never automerged",
